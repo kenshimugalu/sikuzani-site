@@ -73,7 +73,7 @@ select.langsel{font:500 .8rem var(--f-mono);padding:7px 8px;border-radius:999px;
 .tabbar{display:none}
 @media (max-width:820px){
   .links{display:none}
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
   .tabbar a{display:grid;justify-items:center;gap:2px;text-decoration:none;color:var(--ink-soft);font-size:.7rem;padding:4px 0}
   .tabbar a svg{width:22px;height:22px}
   .tabbar a[aria-current="page"]{color:var(--sepia);font-weight:600}
@@ -228,6 +228,56 @@ main{padding-block:32px 64px}
 .me b{font-family:var(--f-display);font-size:1.4rem;display:block;overflow-wrap:anywhere}
 .me > div{flex:1 1 160px}
 footer{border-top:1px solid var(--line);padding-block:24px;font-size:.85rem;color:var(--ink-soft)}
+
+/* ---- Carte interactive ---- */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem;margin:0 0 12px}
+.crumbs a{color:var(--sepia)}
+.crumbs span{color:var(--ink-soft)}
+.mapbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:78vh;-webkit-overflow-scrolling:touch}
+.mapbox svg{display:block;width:100%;height:auto;max-height:72vh;margin:auto;transition:width .2s}
+.mapbox.z2 svg{width:200%;max-height:none}.mapbox.z3 svg{width:320%;max-height:none}
+.mapbox path{fill:var(--paper-2);stroke:var(--sepia);stroke-width:1.1;cursor:pointer;vector-effect:non-scaling-stroke;transition:fill .15s}
+.mapbox path.has{fill:color-mix(in srgb,var(--gold) 42%,var(--paper))}
+.mapbox path.ville{fill:color-mix(in srgb,var(--sepia) 55%,var(--paper))}
+.mapbox path.out{fill:none;stroke:var(--ink);stroke-width:2;pointer-events:none}
+.mapbox path:hover,.mapbox path:focus{fill:var(--gold-hi);outline:none}
+.mapbox path.sel{fill:var(--sepia)}
+.mapbox text{font-family:var(--f-body);fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round;pointer-events:none;text-anchor:middle;dominant-baseline:middle}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--ink-soft);margin:8px 0 0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--sepia);vertical-align:-2px;margin-right:6px}
+.mapinfo{margin-top:16px;display:grid;gap:14px}
+.mapinfo h3{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer;text-decoration:none}
+.chip.v{border-style:dashed}
+.chip[aria-pressed="true"],.chip.on{background:var(--sepia);color:var(--on-sepia);border-color:var(--sepia)}
+.note-box{background:var(--paper-2);border-radius:10px;padding:12px 14px;font-size:.92rem}
+/* ---- Partage ---- */
+.share{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px;text-align:left}
+.share h3{margin:0;font-size:1.1rem}
+.share .row{display:flex;flex-wrap:wrap;gap:8px}
+.sbtn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 14px;font:600 .9rem var(--f-body);text-decoration:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.sbtn svg{width:18px;height:18px}
+.sbtn.wa{background:#1f7a43;border-color:#1f7a43;color:#fff}
+.sbtn.fb{background:#1b4e9b;border-color:#1b4e9b;color:#fff}
+.sbtn.x{background:#111;border-color:#111;color:#fff}
+.sbtn.tg{background:#1e6fa8;border-color:#1e6fa8;color:#fff}
+.sbtn.ig{background:#9b2f6a;border-color:#9b2f6a;color:#fff}
+.share img{max-width:220px;border-radius:8px;border:1px solid var(--line)}
+/* ---- Citations ---- */
+.quote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:18px 20px;display:grid;gap:8px}
+.quote blockquote{margin:0;font-family:var(--f-body);font-style:italic;font-size:1.12rem;line-height:1.5;color:var(--ink)}
+.quote blockquote::before{content:"« "}.quote blockquote::after{content:" »"}
+.quote .who{font-weight:600;color:var(--sepia)}
+.quote .src{font-size:.8rem;color:var(--ink-soft)}
+.quote .src a{color:var(--ink-soft)}
+.quote.big blockquote{font-size:clamp(1.2rem,2.6vw,1.6rem)}
+.quotes{display:grid;gap:14px}
+/* ---- Annuaire ---- */
+.name .lng{justify-self:start;font:500 .64rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.ncount{font-size:.85rem;color:var(--ink-soft);margin:8px 0 12px}
+@media (min-width:821px) and (max-width:1180px){.links a{padding:6px 8px;font-size:.85rem}}
 </style>
 
 <header>
@@ -237,7 +287,9 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:.85rem;colo
       <a href="#accueil" data-r="accueil" data-i18n="n0">Accueil</a>
       <a href="#cours" data-r="cours" data-i18n="n1">Cours</a>
       <a href="#quiz" data-r="quiz" data-i18n="n2">Quiz</a>
+      <a href="#carte" data-r="carte" data-i18n="n7">Carte</a>
       <a href="#annuaire" data-r="annuaire" data-i18n="n3">Annuaire</a>
+      <a href="#citations" data-r="citations" data-i18n="n8">Citations</a>
       <a href="#bibliotheque" data-r="bibliotheque" data-i18n="n4">Bibliothèque</a>
       <a href="#classement" data-r="classement" data-i18n="n6">Classement</a>
     </nav>
@@ -255,6 +307,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:.85rem;colo
   <a href="#accueil" data-r="accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="n0">Accueil</span></a>
   <a href="#cours" data-r="cours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg><span data-i18n="n1">Cours</span></a>
   <a href="#quiz" data-r="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/></svg><span data-i18n="n2">Quiz</span></a>
+  <a href="#carte" data-r="carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span data-i18n="n7">Carte</span></a>
   <a href="#classement" data-r="classement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span data-i18n="n6">Classement</span></a>
   <a href="#profil" data-r="profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-i18n="n5">Profil</span></a>
 </nav>
@@ -1021,6 +1074,64 @@ function takeServer(r){
 function pushScore(id,score){ if(!P.code||!ONLINE)return; api("/score",{code:P.code,item:id,score}).then(r=>{P.pts=Math.max(P.pts,r.pts);save();updPts();BOARD=null}).catch(()=>{}); }
 async function loadBoard(){ try{BOARD=(await api("/board")).top;ONLINE=true}catch(e){BOARD=null} return BOARD; }
 /* ---------- État (sur cet appareil) ---------- */
+/* ---------- Carte : cours rattachés aux lieux ---------- */
+const GEO={
+ "kongo-central":["cboma","ckongo","ckimb","ckasavubu"],
+ "kinshasa":["crumba","cdipanda","qdipanda"],
+ "sankuru":["clumumba"],
+ "kasai":["ckuba"],
+ "kasai-central":["cluntu","qluntu","ckananga","qkananga","cmoyo","qmoyo"],
+ "kasai-oriental":["cmoyo","qmoyo"],
+ "lomami":["ckamanda","qkamanda"],
+ "haut-lomami":["cepopee","qepopee","cpeuples","cmboko","qmboko","cfauve","qfauve","csanga","qsanga"],
+ "lualaba":["clunda","cpeuples","qpeuples"],
+ "haut-katanga":["clubumbashi","cpeuples"],
+ "tshopo":["ckisangani"],
+ "nord-kivu":["cvirunga"],
+ "ituri":["cituri","qituri"],
+ "sud-kivu":["citombwe","qitombwe"],
+ "maniema":["cmaniema","qmaniema"],
+ "equateur":["criverains","qriverains","cmongo","qmongo"],
+ "tshuapa":["cmongo","qmongo"]
+};
+const GEO_RDC=["c1908","cdipanda","clumumba","ckasavubu","cmobutu","qindep","qperes","qdipanda","qculture","qheros","qroyaumes","qunesco","qvilles","qpeuples","cpenn","qpenn"];
+const GEO_PAYS={"646":["cbiru","qbiru","cgihanga","qgihanga"],"324":["calmami","qalmami"],"562":["cagades","qagades"],"178":["crumba"],"024":["ckongo"]};
+
+/* ---------- Citations d'auteurs congolais (une nouvelle chaque jour) ---------- */
+const CITATIONS=[
+ {id:"lumumba-1",txt:"Nous allons montrer au monde ce que peut faire l'homme noir quand il travaille dans la liberté, et nous allons faire du Congo le centre de rayonnement de l'Afrique tout entière.",a:"Patrice Lumumba",qui:"Premier Premier ministre du Congo indépendant",src:"Discours du 30 juin 1960, jour de l'indépendance",url:"https://mjp.univ-perp.fr/constit/cd1960ind.htm",d:"2026-12-15"},
+ {id:"lumumba-2",txt:"Nous allons faire régner non pas la paix des fusils et des baïonnettes, mais la paix des cœurs et des bonnes volontés.",a:"Patrice Lumumba",qui:"Premier Premier ministre du Congo indépendant",src:"Discours du 30 juin 1960, jour de l'indépendance",url:"https://mjp.univ-perp.fr/constit/cd1960ind.htm",d:"2026-12-15"},
+ {id:"lumumba-3",txt:"L'Afrique écrira sa propre histoire et elle sera au nord et au sud du Sahara une histoire de gloire et de dignité.",a:"Patrice Lumumba",qui:"Premier Premier ministre du Congo indépendant",src:"Dernière lettre à son épouse Pauline, écrite en prison (fin 1960 – début 1961)",url:"https://www.afrik.com/la-lettre-testament-de-patrice-lumumba",d:"2026-12-15"},
+ {id:"lumumba-4",txt:"Sans dignité il n'y a pas de liberté, sans justice il n'y a pas de dignité, et sans indépendance il n'y a pas d'hommes libres.",a:"Patrice Lumumba",qui:"Premier Premier ministre du Congo indépendant",src:"Dernière lettre à son épouse Pauline, écrite en prison (fin 1960 – début 1961)",url:"https://www.afrik.com/la-lettre-testament-de-patrice-lumumba",d:"2026-12-15"},
+ {id:"kasavubu-1",txt:"C'est à nous désormais à prendre le relais et à rassembler les matériaux de notre unité nationale, à construire notre nation dans l'union et la solidarité.",a:"Joseph Kasa-Vubu",qui:"Premier président du Congo",src:"Discours du 30 juin 1960, jour de l'indépendance",url:"https://mjp.univ-perp.fr/constit/cd1960ind.htm",d:"2026-12-15"},
+ {id:"mukwege-1",txt:"S'il faut faire la guerre, c'est la guerre contre l'indifférence qui ronge nos sociétés.",a:"Denis Mukwege",qui:"Médecin de l'hôpital de Panzi (Bukavu), prix Nobel de la paix 2018",src:"Conférence Nobel, Oslo, 10 décembre 2018",url:"https://www.nobelprize.org/prizes/peace/2018/mukwege/55723-denis-mukwege-nobel-lecture-3/",d:"2026-12-15"},
+ {id:"mukwege-2",txt:"Chers compatriotes congolais, ayons le courage de prendre notre destin en main. Construisons la paix, construisons l'avenir de notre pays, ensemble construisons un meilleur avenir pour l'Afrique. Personne ne le fera à notre place.",a:"Denis Mukwege",qui:"Médecin de l'hôpital de Panzi (Bukavu), prix Nobel de la paix 2018",src:"Conférence Nobel, Oslo, 10 décembre 2018",url:"https://www.nobelprize.org/prizes/peace/2018/mukwege/55723-denis-mukwege-nobel-lecture-3/",d:"2026-12-15"},
+ {id:"mukwege-3",txt:"Il n'y a pas de paix durable sans justice. Or, la justice ne se négocie pas.",a:"Denis Mukwege",qui:"Médecin de l'hôpital de Panzi (Bukavu), prix Nobel de la paix 2018",src:"Conférence Nobel, Oslo, 10 décembre 2018",url:"https://www.nobelprize.org/prizes/peace/2018/mukwege/55723-denis-mukwege-nobel-lecture-3/",d:"2026-12-15"}
+];
+
+/* ---------- Textes des nouvelles rubriques ---------- */
+Object.assign(T.fr,{n7:"Carte",n8:"Citations",w7:"Touche une région pour ouvrir ses cours.",w8:"Les mots des grandes voix congolaises.",
+ mapH:"Carte interactive",mapP:"Touche un pays, puis une province, puis un territoire. Les zones colorées ont déjà des cours et des quiz.",
+ mapAf:"Afrique",mapRdc:"RD Congo",mapHas:"Avec cours ou quiz",mapNo:"Sans cours pour l'instant",mapVille:"Ville",mapTerr:"Territoire",
+ mapZoom:"Agrandir",mapZoomOut:"Réduire",mapOpen:"Voir les provinces de la RD Congo",mapNone:"Pas encore de cours sur cette région. De nouveaux cours arrivent chaque jour.",
+ mapNat:"Pour tout le pays",mapCourses:"Cours et quiz",mapSubs:"Territoires et villes",mapTap:"Touche une province pour voir ses territoires et ses villes.",mapTapT:"Touche un territoire ou une ville sur la carte ou dans la liste.",
+ mapKin:"Kinshasa est une ville-province, divisée en 24 communes.",mapSrc:"Contours : GADM (via SpocWiki, CC BY-SA) et Natural Earth. Tracés simplifiés, à but éducatif.",mapLoad:"Chargement de la carte…",mapErr:"La carte n'a pas pu se charger. Vérifie ta connexion.",
+ qH:"Citations",qP:"Chaque jour, une nouvelle citation d'une voix congolaise, avec sa source.",qDay:"Citation du jour",qAll:"Toutes les citations",qSrc:"Source",
+ shH:"Partage ton score",shP:"Défie tes amis : envoie ton résultat.",shQ:"Partager cette citation",shImg:"Image à publier",shDl:"Télécharger l'image",shCopy:"Copier le texte",shCopied:"Texte copié.",shMore:"Instagram, TikTok…",shIgTip:"Pour Instagram ou TikTok, télécharge l'image puis publie-la en story ou en post.",
+ shRes:"J'ai fait {s}/{n} au {k} « {t} » sur Sikuzani Académie ! Et toi, tu connais l'histoire du Congo ? 👉 {u}",shProf:"J'ai {p} points et le rang « {r} » sur Sikuzani Académie, le jeu de l'histoire du Congo. Viens me battre ! 👉 {u}",
+ kQuiz:"quiz",kCours:"cours",allL:"Toutes",nNames:"noms"});
+Object.assign(T.en,{n7:"Map",n8:"Quotes",w7:"Tap a region to open its lessons.",w8:"Words from great Congolese voices.",
+ mapH:"Interactive map",mapP:"Tap a country, then a province, then a territory. Coloured areas already have lessons and quizzes.",
+ mapAf:"Africa",mapRdc:"DR Congo",mapHas:"With lessons or quizzes",mapNo:"No lessons yet",mapVille:"City",mapTerr:"Territory",
+ mapZoom:"Zoom in",mapZoomOut:"Zoom out",mapOpen:"See the provinces of DR Congo",mapNone:"No lessons on this region yet. New lessons arrive every day.",
+ mapNat:"For the whole country",mapCourses:"Lessons and quizzes",mapSubs:"Territories and cities",mapTap:"Tap a province to see its territories and cities.",mapTapT:"Tap a territory or a city on the map or in the list.",
+ mapKin:"Kinshasa is a city-province divided into 24 communes.",mapSrc:"Boundaries: GADM (via SpocWiki, CC BY-SA) and Natural Earth. Simplified, for education.",mapLoad:"Loading the map…",mapErr:"The map could not load. Check your connection.",
+ qH:"Quotes",qP:"Every day, a new quote from a Congolese voice, with its source.",qDay:"Quote of the day",qAll:"All quotes",qSrc:"Source",
+ shH:"Share your score",shP:"Challenge your friends: send your result.",shQ:"Share this quote",shImg:"Image to post",shDl:"Download the image",shCopy:"Copy the text",shCopied:"Text copied.",shMore:"Instagram, TikTok…",shIgTip:"For Instagram or TikTok, download the image and post it as a story or a post.",
+ shRes:"I scored {s}/{n} on the {k} \"{t}\" on Sikuzani Academy! Do you know Congo's history? 👉 {u}",shProf:"I have {p} points and the rank \"{r}\" on Sikuzani Academy, the Congo history game. Come and beat me! 👉 {u}",
+ kQuiz:"quiz",kCours:"lesson",allL:"All",nNames:"names"});
+Object.assign(T.sw,{n7:"Ramani",n8:"Nukuu"});
+
 const KEY="sikuzani-academie";
 let P={pts:0,done:{},perfect:0,badges:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.pts==="number")P=Object.assign(P,s);}catch(e){}
@@ -1050,8 +1161,9 @@ V.accueil=()=>`<div class="view">
   <div class="step"><b>1</b><h3>${t("s1h")}</h3><p>${t("s1p")}</p></div>
   <div class="step"><b>2</b><h3>${t("s2h")}</h3><p>${t("s2p")}</p></div>
   <div class="step"><b>3</b><h3>${t("s3h")}</h3><p>${t("s3p")}</p></div></div></section>
+ ${quoteOfDay()}
  <section><div class="sec-head"><div><h2>${t("worlds")}</h2></div></div><div class="worlds">
-  ${[["cours","n1","w1",'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>'],["quiz","n2","w2",'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/>'],["annuaire","n3","w3",'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'],["bibliotheque","n4","w4",'<path d="M5 3h4v18H5zM10 3h4v18h-4zM15 4l4 1-3 16-4-1z"/>']].map(w=>`<a class="world" href="#${w[0]}"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${w[3]}</svg></span><h3>${t(w[1])}</h3><p>${t(w[2])}</p><span>${t("go")}</span></a>`).join("")}
+  ${[["cours","n1","w1",'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>'],["quiz","n2","w2",'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/>'],["annuaire","n3","w3",'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'],["bibliotheque","n4","w4",'<path d="M5 3h4v18H5zM10 3h4v18h-4zM15 4l4 1-3 16-4-1z"/>'],["carte","n7","w7",'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>'],["citations","n8","w8",'<path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/>']].map(w=>`<a class="world" href="#${w[0]}"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${w[3]}</svg></span><h3>${t(w[1])}</h3><p>${t(w[2])}</p><span>${t("go")}</span></a>`).join("")}
  </div></section>
  <section><div class="sec-head"><div><h2>${t("popQ")}</h2></div><a class="btn ghost" href="#quiz">${t("allQ")}</a></div><div class="grid">${QUIZ.map(q=>card(q,"quiz")).join("")}</div></section>
  <section><div class="sec-head"><div><h2>${t("popC")}</h2></div><a class="btn ghost" href="#cours">${t("allC")}</a></div><div class="grid">${COURS.slice(0,3).map(c=>card(c,"cours")).join("")}</div></section>
@@ -1063,7 +1175,7 @@ V.accueil=()=>`<div class="view">
 V.cours=()=>`<div class="view"><section><div class="sec-head"><div><h2>${t("coursH")}</h2><p class="lede">${t("coursP")}</p></div></div><div class="grid">${COURS.map(c=>card(c,"cours")).join("")}</div></section></div>`;
 V.quiz=()=>`<div class="view"><section><div class="sec-head"><div><h2>${t("quizH")}</h2><p class="lede">${t("quizP")}</p></div></div><div class="grid">${QUIZ.map(q=>card(q,"quiz")).join("")}</div></section></div>`;
 V.annuaire=()=>`<div class="view"><section><div class="sec-head"><div><h2>${t("annH")}</h2><p class="lede">${t("annP")}</p></div></div>
- <div class="search" style="margin-bottom:20px"><label class="vh" for="nq">${t("searchPh")}</label><input id="nq" type="search" placeholder="${t("searchPh")}"></div><div class="names" id="names"></div></section></div>`;
+ <div class="search" style="margin-bottom:20px"><label class="vh" for="nq">${t("searchPh")}</label><input id="nq" type="search" placeholder="${t("searchPh")}"></div><div class="chips" id="nlang"></div><p class="ncount" id="ncount"></p><div class="names" id="names"></div></section></div>`;
 V.classement=()=>`<div class="view"><section><div class="sec-head"><div><h2>${t("boardH")}</h2><p class="lede">${t("boardP")}</p></div>${ONLINE&&!P.code?`<button class="btn" id="joinb">${t("join")}</button>`:""}</div><div id="boardbox"><p class="lede">${t("wait")}</p></div></section></div>`;
 V.confidentialite=()=>`<div class="view"><section class="prose"><h2>${t("privH")}</h2>
  <p>Sikuzani Académie se joue sans compte. Si tu actives la sauvegarde en ligne, voici ce que nous enregistrons, et rien d'autre :</p>
@@ -1076,9 +1188,10 @@ V.bibliotheque=()=>`<div class="view"><section><div class="sec-head"><div><h2>${
  <div class="shelves">${LIB.map(s=>`<div class="shelf"><b>${s[0]}</b><ul>${s[1].map(d=>`<li><a href="${D+d[2]}/view" target="_blank" rel="noopener">${esc(d[0])}<small>${esc(d[1])}</small></a></li>`).join("")}</ul></div>`).join("")}</div></section></div>`;
 V.profil=()=>{const {r,n}=rankOf(P.pts);const pct=n?Math.round((P.pts-r[0])/(n[0]-r[0])*100):100;
  return `<div class="view"><section style="display:grid;gap:20px"><div><h2>${t("profH")}</h2><p class="lede">${t("profP")}</p></div>
- <div class="me"><span class="av">${avatar(P.av)}</span><div style="flex:1;min-width:0"><b>${esc(P.name||(P.av?avName(avById(P.av)):t("noName")))}</b><span class="meta">${P.av?avName(avById(P.av)):""}</span></div><button class="btn ghost" id="chav">${P.av?t("change"):t("chooseH")}</button></div>
+ <div class="me"><span class="av">${avatar(P.av)}</span><div style="min-width:0"><b>${esc(P.name||(P.av?avName(avById(P.av)):t("noName")))}</b><span class="meta">${P.av?avName(avById(P.av)):""}</span></div><button class="btn ghost" id="chav">${P.av?t("change"):t("chooseH")}</button></div>
  <div class="rank"><div class="seal">${rname(r)[0]}</div><div style="flex:1;min-width:0"><h3>${rname(r)}</h3><p>${n?`${n[0]-P.pts} pts ${t("rankNext")} · ${rname(n)}`:t("rankMax")}</p><div class="lvlbar"><i style="width:${pct}%"></i></div></div></div>
  <div class="stats"><div class="stat"><b>${P.pts}</b><span>${t("stPts")}</span></div><div class="stat"><b>${QUIZ.filter(q=>P.done[q.id]).length}/${QUIZ.length}</b><span>${t("stQ")}</span></div><div class="stat"><b>${COURS.filter(c=>P.done[c.id]).length}/${COURS.length}</b><span>${t("stC")}</span></div><div class="stat"><b>${P.perfect}</b><span>${t("stPerf")}</span></div></div>
+ ${shareBlock("profil")}
  <h3>${t("badgesH")}</h3><div class="badges">${BADGES.map(b=>`<div class="badge ${P.badges.includes(b.id)?"":"locked"}"><div class="seal">${b.s}</div><b>${bt(b)[0]}</b><small>${bt(b)[1]}</small></div>`).join("")}</div>
  <h3>${t("onH")}</h3>${onlineBlock()}
  <div class="confirm" id="rz"><button class="btn ghost" id="rz1">${t("reset")}</button></div></section></div>`};
@@ -1088,6 +1201,144 @@ function onlineBlock(){
    <p class="small" id="cpnote" aria-live="polite"></p><div class="row2" id="delrow"><button class="btn ghost" id="delb">${t("delB")}</button></div></div>`;
   return `<div class="online"><p>${t("onP")}</p><div class="row2"><button class="btn" id="joinb">${t("join")}</button></div>
    <p class="small">${t("restoreP")}</p><div class="row2"><label class="vh" for="rcode">${t("restoreP")}</label><input id="rcode" placeholder="SIKU-XXXX-XXXX" autocomplete="off"><button class="btn ghost" id="rbtn">${t("restoreB")}</button></div><p class="note" id="rnote" aria-live="polite"></p></div>`;
+}
+
+/* ---------- Carte interactive ---------- */
+const MAPC={};
+async function mapData(f){if(MAPC[f])return MAPC[f];const r=await fetch("carte/"+f);if(!r.ok)throw new Error("map");return MAPC[f]=await r.json()}
+function findItem(id){const c=COURS.find(x=>x.id===id);if(c)return["cours",c];const q=QUIZ.find(x=>x.id===id);return q?["quiz",q]:null}
+function itemsList(ids){const u=[...new Set(ids||[])].map(findItem).filter(Boolean);return u.length?`<div class="grid">${u.map(([k,x])=>card(x,k)).join("")}</div>`:`<p class="note-box">${t("mapNone")}</p>`}
+V.carte=()=>`<div class="view"><section><div class="sec-head"><div><h2>${t("mapH")}</h2><p class="lede">${t("mapP")}</p></div></div>
+ <nav class="crumbs" id="crumbs" aria-label="Fil d'Ariane"></nav>
+ <div class="mapbar"><button class="chip" id="zin">＋ ${t("mapZoom")}</button><button class="chip" id="zout">－ ${t("mapZoomOut")}</button></div>
+ <div class="mapbox" id="mapbox"><p class="lede" style="padding:16px">${t("mapLoad")}</p></div>
+ <div class="legend"><span><i style="background:color-mix(in srgb,var(--gold) 42%,var(--paper))"></i>${t("mapHas")}</span><span><i style="background:var(--paper-2)"></i>${t("mapNo")}</span><span id="lgv" hidden><i style="background:color-mix(in srgb,var(--sepia) 55%,var(--paper))"></i>${t("mapVille")}</span></div>
+ <div class="mapinfo" id="mapinfo"></div>
+ <p class="meta" style="margin-top:20px">${t("mapSrc")}</p></section></div>`;
+function svgMap(w,h,paths,labels){
+  return `<svg viewBox="0 0 ${w} ${h}" role="group">${paths.join("")}${labels.map(l=>`<text x="${l.x}" y="${l.y}" font-size="${l.f}">${esc(l.n)}</text>`).join("")}</svg>`;
+}
+function pathEl(d,cls,attrs,label){return `<path d="${d}" class="${cls}" ${attrs} tabindex="0" role="button" aria-label="${esc(label)}"><title>${esc(label)}</title></path>`}
+async function mapInit(){
+  const h=location.hash.slice(1), box=$("#mapbox"), info=$("#mapinfo"), cr=$("#crumbs");
+  let z=0;const zs=["","z2","z3"];
+  $("#zin").onclick=()=>{z=Math.min(2,z+1);box.className="mapbox "+zs[z]};
+  $("#zout").onclick=()=>{z=Math.max(0,z-1);box.className="mapbox "+zs[z]};
+  const px=(w,n,base)=>Math.max(base,Math.round(n*w/(box.clientWidth||w)));
+  const tap=(sel,fn)=>box.querySelectorAll(sel).forEach(p=>{p.onclick=()=>fn(p);p.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fn(p)}}});
+  try{
+    if(h==="carte"){
+      const A=await mapData("afrique.json");
+      cr.innerHTML=`<span>${t("mapAf")}</span>`;
+      const has=c=>c.i==="180"||GEO_PAYS[c.i];
+      box.innerHTML=svgMap(A.w,A.h,A.c.map(c=>pathEl(c.d,has(c)?"has":"",`data-i="${c.i}"`,c.n)),A.c.filter(has).map(c=>({x:c.x,y:c.y,n:c.n,f:px(A.w,c.i==="180"?12:10,c.i==="180"?20:15)})));
+      info.innerHTML=`<a class="btn" href="#carte-rdc">${t("mapOpen")}</a>`;
+      tap("path",p=>{const i=p.dataset.i;if(i==="180"){location.hash="carte-rdc";return}
+        box.querySelectorAll("path.sel").forEach(x=>x.classList.remove("sel"));p.classList.add("sel");
+        const c=A.c.find(x=>x.i===i);info.innerHTML=`<h3>${esc(c.n)}</h3>${itemsList(GEO_PAYS[i])}<a class="btn ghost" href="#carte-rdc" style="justify-self:start">${t("mapOpen")}</a>`});
+      return;
+    }
+    const R=await mapData("rdc.json");
+    if(h==="carte-rdc"){
+      cr.innerHTML=`<a href="#carte">${t("mapAf")}</a><span>›</span><span>${t("mapRdc")}</span>`;
+      box.innerHTML=svgMap(R.w,R.h,R.p.map(p=>pathEl(p.d,GEO[p.s]?"has":"",`data-s="${p.s}"`,p.n)),R.p.map(p=>({x:p.x,y:p.y,n:p.n,f:p.s==="kinshasa"||p.s==="kasai-central"||p.s==="kasai-oriental"?px(R.w,8,11):px(R.w,10,15)})));
+      info.innerHTML=`<p class="note-box">${t("mapTap")}</p><div class="chips">${R.p.slice().sort((a,b)=>a.n.localeCompare(b.n,"fr")).map(p=>`<a class="chip${GEO[p.s]?" on":""}" href="#carte-rdc-${p.s}">${esc(p.n)}</a>`).join("")}</div><h3>${t("mapNat")}</h3>${itemsList(GEO_RDC)}`;
+      tap("path",p=>{location.hash="carte-rdc-"+p.dataset.s});
+      return;
+    }
+    const sl=h.replace(/^carte-rdc-/,""), P=R.p.find(p=>p.s===sl);
+    if(!P){location.hash="carte-rdc";return}
+    const D=await mapData("t/"+sl+".json");
+    cr.innerHTML=`<a href="#carte">${t("mapAf")}</a><span>›</span><a href="#carte-rdc">${t("mapRdc")}</a><span>›</span><span>${esc(P.n)}</span>`;
+    $("#lgv").hidden=false;
+    const fs=px(D.w,10,Math.max(11,Math.min(17,Math.round(260/Math.sqrt(D.u.length+4)))));
+    box.innerHTML=svgMap(D.w,D.h,[...D.u.map((u,k)=>pathEl(u.d,u.t==="v"?"ville":(GEO[sl]?"has":""),`data-k="${k}"`,`${u.t==="v"?t("mapVille"):t("mapTerr")} : ${u.n}`)),`<path d="${D.o}" class="out" aria-hidden="true"></path>`],
+      D.u.filter(u=>u.t==="t").map(u=>({x:u.x,y:u.y,n:u.n,f:fs})));
+    const list=D.u.map((u,k)=>({...u,k})).sort((a,b)=>a.n.localeCompare(b.n,"fr"));
+    info.innerHTML=`<h3>${esc(P.n)}</h3>${sl==="kinshasa"?`<p class="note-box">${t("mapKin")}</p>`:""}<p class="note-box" id="tsel">${t("mapTapT")}</p>
+      <h3>${t("mapSubs")}</h3><div class="chips" id="tchips">${list.map(u=>`<button class="chip${u.t==="v"?" v":""}" data-k="${u.k}" aria-pressed="false">${esc(u.n)}${u.t==="v"?` · ${t("mapVille")}`:""}</button>`).join("")}</div>
+      <h3>${t("mapCourses")} · ${esc(P.n)}</h3>${itemsList(GEO[sl])}`;
+    const pick=k=>{box.querySelectorAll("path.sel").forEach(x=>x.classList.remove("sel"));const p=box.querySelector(`path[data-k="${k}"]`);if(p)p.classList.add("sel");
+      const u=D.u[k];$("#tsel").innerHTML=`<b>${u.t==="v"?t("mapVille"):t("mapTerr")} : ${esc(u.n)}</b> · ${esc(P.n)}`;
+      $("#tchips").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k==k?"true":"false"))};
+    tap("path[data-k]",p=>pick(+p.dataset.k));
+    $("#tchips").onclick=e=>{const c=e.target.closest(".chip");if(c){pick(+c.dataset.k);box.scrollIntoView({behavior:"smooth",block:"start"})}};
+  }catch(e){box.innerHTML=`<p class="lede" style="padding:16px">${t("mapErr")}</p>`}
+}
+
+/* ---------- Citations ---------- */
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function quoteToday(){const s=CITATIONS.slice().sort((a,b)=>b.d.localeCompare(a.d));if(s[0].d===today())return s[0];
+  const n=Math.floor(Date.now()/864e5);return CITATIONS[n%CITATIONS.length]}
+function quoteHTML(c,big){return `<figure class="quote${big?" big":""}"><blockquote>${esc(c.txt)}</blockquote><figcaption><span class="who">${esc(c.a)}</span> · <span class="meta">${esc(c.qui)}</span></figcaption><span class="src">${t("qSrc")} : ${c.url?`<a href="${c.url}" target="_blank" rel="noopener">${esc(c.src)}</a>`:esc(c.src)}</span></figure>`}
+function quoteOfDay(){const c=quoteToday();return `<section><div class="sec-head"><div><div class="eyebrow">${t("qDay")}</div></div><a class="btn ghost" href="#citations">${t("qAll")}</a></div>${quoteHTML(c,true)}</section>`}
+V.citations=()=>{const c=quoteToday();const rest=CITATIONS.slice().sort((a,b)=>b.d.localeCompare(a.d)||0);
+ return `<div class="view"><section><div class="sec-head"><div><h2>${t("qH")}</h2><p class="lede">${t("qP")}</p></div></div>
+ <div class="eyebrow" style="margin-bottom:8px">${t("qDay")}</div>${quoteHTML(c,true)}${shareBlock("quote",{q:c})}</section>
+ <section><h3>${t("qAll")}</h3><div class="quotes">${rest.map(x=>quoteHTML(x,false)+`<div class="row" style="display:flex;gap:8px;margin:-6px 0 6px"><a class="sbtn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(quoteShareText(x))}">${IC.wa} WhatsApp</a></div>`).join("")}</div></section></div>`};
+
+/* ---------- Partage ---------- */
+const SITE="https://sikuzani.com/";
+const IC={
+ wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>',
+ fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.4.3-.5.6-.5z"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.8-6.3L5.4 21H2.3l7.3-8.3L2 3h6.3l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>',
+ tg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.3-1.5zM9.8 14.5l-.4 4-1.3-4.4 10.6-7z"/></svg>',
+ ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+ dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+ cp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>'
+};
+const fill=(s,o)=>s.replace(/\{(\w)\}/g,(m,k)=>o[k]!==undefined?o[k]:m);
+const quoteShareText=c=>`« ${c.txt} » — ${c.a} (${c.src}). Une citation chaque jour sur Sikuzani Académie 👉 ${SITE}#citations`;
+const SH={};
+function shareData(ctx){const o=SH[ctx]||{};
+  if(ctx==="res"){const u=`${SITE}#${o.kind}-${o.id}`;return{url:u,text:fill(t("shRes"),{s:o.score,n:o.n,k:o.kind==="quiz"?t("kQuiz"):t("kCours"),t:o.title,u})}}
+  if(ctx==="quote"){return{url:SITE+"#citations",text:quoteShareText(o.q)}}
+  const {r}=rankOf(P.pts);return{url:SITE,text:fill(t("shProf"),{p:P.pts,r:rname(r),u:SITE})};
+}
+function shareBlock(ctx,o){if(o)SH[ctx]=o;const d=shareData(ctx),tx=encodeURIComponent(d.text),u=encodeURIComponent(d.url);
+ return `<div class="share" data-sh="${ctx}"><h3>${ctx==="quote"?t("shQ"):t("shH")}</h3>${ctx==="quote"?"":`<p class="small" style="margin:0">${t("shP")}</p>`}
+  <div class="row"><a class="sbtn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${tx}">${IC.wa} WhatsApp</a>
+  <a class="sbtn fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}&quote=${tx}">${IC.fb} Facebook</a>
+  <a class="sbtn x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${tx}">${IC.x} X</a>
+  <a class="sbtn tg" target="_blank" rel="noopener" href="https://t.me/share/url?url=${u}&text=${tx}">${IC.tg} Telegram</a>
+  <button class="sbtn ig" data-act="native">${IC.ig} ${t("shMore")}</button></div>
+  <div class="row"><button class="sbtn" data-act="dl">${IC.dl} ${t("shDl")}</button><button class="sbtn" data-act="copy">${IC.cp} ${t("shCopy")}</button></div>
+  <p class="small" data-note style="margin:0" aria-live="polite"></p><img alt="${t("shImg")}" data-prev hidden></div>`}
+function wrapText(c,txt,max){const w=txt.split(" "),L=[];let l="";w.forEach(x=>{const tt=l?l+" "+x:x;if(c.measureText(tt).width>max&&l){L.push(l);l=x}else l=tt});if(l)L.push(l);return L}
+function loadImg(src){return new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src})}
+async function shareImage(ctx){
+  const o=SH[ctx]||{},W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+  g.fillStyle="#EFE6D8";g.fillRect(0,0,W,H);g.strokeStyle="#B8862B";g.lineWidth=6;g.strokeRect(36,36,W-72,H-72);
+  try{const lg=await loadImg(LOGO);g.drawImage(lg,W/2-110,80,220,220)}catch(e){}
+  g.textAlign="center";g.fillStyle="#7A4516";g.font="600 34px Georgia, serif";g.fillText("SIKUZANI ACADÉMIE",W/2,350);
+  g.fillStyle="#3A2410";
+  if(ctx==="quote"){g.font="italic 52px Georgia, serif";const L=wrapText(g,"« "+o.q.txt+" »",880).slice(0,11);let y=Math.max(450,430+(760-(L.length*68+150))/2);L.forEach(l=>{g.fillText(l,W/2,y);y+=68});
+    g.font="600 44px Georgia, serif";g.fillStyle="#7A4516";g.fillText("— "+o.q.a,W/2,y+50);g.font="30px Georgia, serif";g.fillStyle="#6E5338";wrapText(g,o.q.src,860).slice(0,2).forEach((l,k)=>g.fillText(l,W/2,y+105+k*40));}
+  else{
+    if(P.av){try{const a=avatar(P.av).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" ');const im=await loadImg("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(a));g.drawImage(im,W/2-90,400,180,180)}catch(e){}}
+    g.font="600 40px Georgia, serif";g.fillText(P.name||t("noName"),W/2,640);
+    if(ctx==="res"){g.font="700 230px Georgia, serif";g.fillStyle="#7A4516";g.fillText(o.score+"/"+o.n,W/2,880);g.fillStyle="#3A2410";g.font="44px Georgia, serif";wrapText(g,"« "+o.title+" »",900).slice(0,3).forEach((l,k)=>g.fillText(l,W/2,970+k*56));
+      g.font="600 46px Georgia, serif";g.fillStyle="#B8862B";g.fillText(L==="en"?"Can you beat me?":"Et toi, tu fais combien ?",W/2,1180);}
+    else{const {r}=rankOf(P.pts);g.font="700 190px Georgia, serif";g.fillStyle="#7A4516";g.fillText(P.pts,W/2,860);g.fillStyle="#3A2410";g.font="48px Georgia, serif";g.fillText(L==="en"?"points":"points",W/2,930);
+      g.font="600 56px Georgia, serif";g.fillText(rname(r),W/2,1030);g.font="600 46px Georgia, serif";g.fillStyle="#B8862B";g.fillText(L==="en"?"Come and beat me!":"Viens me battre !",W/2,1180);}
+  }
+  g.fillStyle="#3A2410";g.font="600 40px Georgia, serif";g.fillText("sikuzani.com",W/2,H-80);
+  return new Promise(ok=>c.toBlob(b=>ok(b),"image/png"));
+}
+function bindShares(){
+  document.querySelectorAll(".share[data-sh]").forEach(async el=>{
+    const ctx=el.dataset.sh,note=el.querySelector("[data-note]"),d=shareData(ctx);let blob=null;
+    const getBlob=async()=>blob||(blob=await shareImage(ctx));
+    try{const b=await getBlob();const im=el.querySelector("[data-prev]");im.src=URL.createObjectURL(b);im.hidden=false}catch(e){}
+    const dl=async()=>{const b=await getBlob();const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="sikuzani-"+ctx+".png";document.body.appendChild(a);a.click();a.remove()};
+    el.querySelector('[data-act="dl"]').onclick=dl;
+    el.querySelector('[data-act="copy"]').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(d.text):Promise.reject()).then(()=>note.textContent=t("shCopied")).catch(()=>{note.textContent=d.text})};
+    el.querySelector('[data-act="native"]').onclick=async()=>{try{const b=await getBlob();const f=new File([b],"sikuzani.png",{type:"image/png"});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:d.text});return}
+      if(navigator.share){await navigator.share({text:d.text,url:d.url});return}}catch(e){if(e&&e.name==="AbortError")return}
+      await dl();note.textContent=t("shIgTip")};
+  });
 }
 
 /* ---------- Lecteur ---------- */
@@ -1131,26 +1382,35 @@ function drawEnd(){
   app.innerHTML=`<div class="player"><a class="back" href="#${kind}">${t("back")}</a><div class="result">
    <div class="eyebrow">${t("res")}</div><div class="score">${score}/${n}</div><p class="lede">+${gained} ${t("earned")} · ${t("best")} ${P.done[x.id].best}/${n}</p>
    ${fresh.length?`<div class="newbadges">${fresh.map(b=>`<span class="pill">${t("newB")} : ${bt(b)[0]}</span>`).join("")}</div>`:""}
-   ${x.src?`<p class="meta">Sources : ${x.src.map(esc).join(" · ")}</p>`:""}<div class="cta-row" style="justify-content:center;margin:0"><button class="btn" id="again">${t("again")}</button><a class="btn ghost" href="#${kind}">${t("more")}</a></div></div></div>`;
-  $("#again").onclick=()=>openItem(kind,x.id);
+   ${x.src?`<p class="meta">Sources : ${x.src.map(esc).join(" · ")}</p>`:""}<div class="cta-row" style="justify-content:center;margin:0"><button class="btn" id="again">${t("again")}</button><a class="btn ghost" href="#${kind}">${t("more")}</a></div>${shareBlock("res",{score,n,title:x.title,id:x.id,kind})}</div></div>`;
+  $("#again").onclick=()=>openItem(kind,x.id);bindShares();
 }
 
 /* ---------- Routage ---------- */
 function updPts(){$("#pts").textContent=P.pts;$("#hav").innerHTML=avatar(P.av)}
 function route(){
   const h=(location.hash||"#accueil").slice(1), m=h.match(/^(quiz|cours)-(.+)$/);
-  const base=m?m[1]:(V[h]?h:"accueil");
+  const base=m?m[1]:(h.startsWith("carte")?"carte":(V[h]?h:"accueil"));
   document.querySelectorAll("[data-r]").forEach(a=>{if(a.dataset.r===base)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(m) openItem(m[1],m[2]); else { S=null; app.innerHTML=V[base](); after(base); }
   scrollTo(0,0);
 }
 function after(v){
-  if(v==="annuaire"){const draw=q=>{const n=NAMES.filter(x=>!q||(x[0]+" "+x[2]).toLowerCase().includes(q.toLowerCase()));$("#names").innerHTML=n.length?n.map(x=>`<article class="name"><span class="tag-ex">${t("ex")}</span><h3>${x[0]}</h3><span class="meta">${x[1]}</span><p>${x[2]}</p></article>`).join(""):`<p class="lede">${t("none")}</p>`};draw("");$("#nq").oninput=e=>draw(e.target.value)}
+  if(v==="annuaire"){let lg="";const langs=[...new Set(NAMES.map(x=>x[1].split(" (")[0]))].sort((a,b)=>a.localeCompare(b,"fr"));
+    $("#nlang").innerHTML=`<button class="chip on" data-l="">${t("allL")}</button>`+langs.map(l=>`<button class="chip" data-l="${esc(l)}">${esc(l)}</button>`).join("");
+    const draw=()=>{const q=($("#nq").value||"").toLowerCase();const n=NAMES.filter(x=>(!lg||x[1].startsWith(lg))&&(!q||(x[0]+" "+x[2]+" "+x[1]).toLowerCase().includes(q)));
+      $("#ncount").textContent=`${n.length} ${t("nNames")}`;
+      $("#names").innerHTML=n.length?n.map(x=>`<article class="name"><span class="lng">${esc(x[1])}</span><h3>${esc(x[0])}</h3><p>${esc(x[2])}</p></article>`).join(""):`<p class="lede">${t("none")}</p>`};
+    $("#nlang").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;lg=b.dataset.l;$("#nlang").querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));draw()};
+    draw();$("#nq").oninput=draw}
+  if(v==="carte") mapInit();
+  if(v==="citations") bindShares();
+  if(v==="accueil") bindShares();
   if(v==="classement"){const draw=list=>{if(!list){$("#boardbox").innerHTML=`<p class="lede">${t("offline")}</p>`;return}
     $("#boardbox").innerHTML=list.length?`<ol class="board">${list.map((e,i)=>`<li class="${e.id===P.pid?"me":""}"><span class="rk">${i+1}</span><span class="av">${avatar(e.av)}</span><span class="nm">${esc(e.name||avName(avById(e.av)||AV[0]))}${e.id===P.pid?` · ${t("you")}`:""}</span><span class="pt">${e.pts} pts</span></li>`).join("")}</ol>`:`<p class="lede">${t("boardEmpty")}</p>`;};
     const j=$("#joinb");if(j)j.onclick=()=>openPicker(false);
     loadBoard().then(l=>{if(location.hash==="#classement"){const jb=$("#joinb");if(!ONLINE&&jb)jb.hidden=true;draw(l)}});}
-  if(v==="profil"){$("#chav").onclick=()=>openPicker(false);
+  if(v==="profil"){$("#chav").onclick=()=>openPicker(false);bindShares();
     const j=$("#joinb");if(j)j.onclick=()=>openPicker(false);
     const cp=$("#cpcode");if(cp)cp.onclick=()=>{navigator.clipboard.writeText(P.code).then(()=>$("#cpnote").textContent=t("copied")).catch(()=>{getSelection().selectAllChildren($("#mycode"));$("#cpnote").textContent=t("copyFail")})};
     const rb=$("#rbtn");if(rb)rb.onclick=async()=>{const c=$("#rcode").value;$("#rnote").textContent=t("wait");try{const r=await api("/sync",{code:c});takeServer(r);route()}catch(e){$("#rnote").textContent=e.status===404||e.status===400?t("badCode"):t("netErr")}};
