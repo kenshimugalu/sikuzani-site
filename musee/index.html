@@ -130,6 +130,12 @@ const EXPOS = {
     photos: ['photos/etageres-entreprises.jpg', 'photos/cloison-cartel.jpg'],
     idee: "Une borne interactive pour présenter les entreprises, les inventions et les métiers de notre pays, avec un quiz pour les jeunes."
   },
+  inventions: {
+    zone: 'Salle 4 · Inventions d’ici', titre: 'Inventions et souvenirs du quotidien', centre: [-10.6, -5.0], vue: [-8.2, -5.0, Math.PI / 2],
+    texte: "Une deuxième étagère mélange les supports : en haut, un objet célèbre sous plexiglas (un nettoyant tout usage inventé en 1968 dans un garage familial de Québec) avec son cartel imprimé sur un cube blanc. Au milieu, une petite télé fixée sur un poteau en bois diffuse le témoignage d’un inventeur, sous-titré. En bas, des cubes en bois portent une photo sur la face avant et le texte sur le dessus : une maison d’architecte, un ancien chasse-neige.",
+    photos: ['photos/inventions-hertel.jpg', 'photos/inventions-video.jpg', 'photos/inventions-cubes.jpg', 'photos/inventions-etagere.jpg'],
+    idee: "Des cubes photo pour raconter les inventions et les métiers de chez nous : chaque cube montre une image devant et son histoire dessus. Une petite télé passe des interviews de nos aînés, sous-titrées en français et en lingala."
+  },
   etagere: {
     zone: 'Salle 4 · Objets du quotidien', titre: 'Les étagères des objets', centre: [-10.9, -1.5], vue: [-8.4, -1.5, Math.PI / 2],
     texte: "Des étagères blanches en métal, façon réserve de musée. Chaque objet est posé sur un socle noir sous une boîte en plexiglas : un jeu de société, un téléphone à cadran…",
@@ -149,7 +155,7 @@ const EXPOS = {
     idee: "Des traces d’animaux de chez nous (léopard, okapi, éléphant) au sol pour un parcours enfants."
   }
 };
-const ZONES_MENU = ['plancher', 'vitrine', 'sacres', 'affiches', 'cloison', 'etagere', 'entreprises'];
+const ZONES_MENU = ['plancher', 'vitrine', 'sacres', 'affiches', 'cloison', 'inventions', 'etagere', 'entreprises'];
 
 /* ===================================================================== */
 const MARQUEUR = '"Permanent Marker", Impact, "Arial Narrow", sans-serif';
@@ -493,6 +499,67 @@ function construireEtageres() {
   spot(-9.8, 4.0, 1.0, SALLE.x0, 2.2, 1.0, 1.8, 0.45);
 }
 
+/* ---------- Salle 4 bis : étagère des inventions (télé, bouteille, cubes photo) ---------- */
+function construireInventions() {
+  const g = new THREE.Group(); const mE = mat(0xf2f1ec, { roughness: .6 });
+  const L = 3.4, P = 0.62, Ht = 3.0;
+  for (const z of [-L / 2, 0, L / 2]) for (const x of [-P / 2 + 0.02, P / 2 - 0.02]) boite(0.04, Ht, 0.05, mE, x, Ht / 2, z, g);
+  for (const y of [0.25, 1.05, 1.95, 2.75]) boite(P, 0.04, L, mE, 0, y, 0, g);
+  boite(0.02, Ht, L, mE, -P / 2 + 0.01, Ht / 2, 0, g);
+  const mBois = mat(0xd9bf94, { roughness: .7 }), mBlancC = mat(0xfafaf7);
+  const mPlexi = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .14, roughness: .05 });
+  // cube-cartel : photo devant (+x), texte dessus (+y), côtés en bois
+  function cube(photo, titre, texte, z, y, taille = 0.42) {
+    const dessus = texCanvas(512, 512, (c, w, h) => {
+      c.fillStyle = '#fbfbf8'; c.fillRect(0, 0, w, h); c.fillStyle = '#111'; c.font = '800 30px Inter, sans-serif';
+      let yy = lignes(c, titre, 36, 70, 440, 36); c.font = '22px Inter, sans-serif'; c.fillStyle = '#333'; lignes(c, texte, 36, yy + 14, 440, 30);
+    });
+    dessus.center.set(.5, .5); dessus.rotation = Math.PI / 2;
+    const face = photo ? mat(0xffffff, { map: texPhoto(photo) }) : mBlancC;
+    return boite(taille, taille, taille, [face, mBois, mat(0xffffff, { map: dessus }), mBois, mBois, mBois], 0.02, y + taille / 2 + 0.02, z, g);
+  }
+  // étage haut : cartel + bouteille sous plexi
+  const cartelHertel = texCanvas(512, 512, (c, w, h) => {
+    c.fillStyle = '#fbfbf8'; c.fillRect(0, 0, w, h); c.fillStyle = '#111'; c.font = '800 30px Inter, sans-serif'; c.fillText('Nettoyant tout usage, 1968', 34, 70);
+    c.font = '21px Inter, sans-serif'; c.fillStyle = '#333';
+    let y = lignes(c, 'En lavant sa voiture, un infirmier auxiliaire de Québec imagine un seul savon capable de tout nettoyer. Il met au point la formule puis l’embouteille dans le garage de la maison familiale.', 34, 115, 444, 29);
+    c.fillStyle = '#111'; c.font = '800 26px Inter, sans-serif'; c.fillText('All-purpose cleaner, 1968', 34, y + 30);
+  });
+  boite(0.45, 0.62, 0.45, [mat(0xffffff, { map: cartelHertel }), mBois, mBlancC, mBois, mBois, mBois], 0.0, 1.97 + 0.31, -1.05, g);
+  boite(0.36, 0.3, 0.36, mat(0x1b1918), 0, 2.12, -0.15, g);
+  boite(0.36, 0.48, 0.36, mPlexi, 0, 2.51, -0.15, g);
+  const bout = new THREE.Group(); const mTeal = mat(0x2fb59a, { roughness: .35 });
+  boite(0.1, 0.24, 0.15, mTeal, 0, 0.12, 0, bout);
+  const epaule = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.075, 0.06, 16), mTeal); epaule.position.y = 0.27; bout.add(epaule);
+  const bouchon = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.035, 16), mat(0xd0213f, { roughness: .4 })); bouchon.position.y = 0.315; bout.add(bouchon);
+  const anse = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.012, 8, 16, Math.PI), mTeal); anse.rotation.y = Math.PI / 2; anse.position.set(0, 0.2, -0.06); bout.add(anse);
+  const etiq = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.17), new THREE.MeshStandardMaterial({ map: texCanvas(256, 290, (c, w, h) => {
+    c.fillStyle = '#2fb59a'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(0, 40); c.quadraticCurveTo(128, 0, 256, 40); c.lineTo(256, 130); c.quadraticCurveTo(128, 100, 0, 130); c.fill();
+    c.fillStyle = '#c8202f'; c.font = `italic 800 54px Inter, sans-serif`; c.textAlign = 'center'; c.fillText('Savon', 128, 100);
+    c.fillStyle = '#fff'; c.font = '800 66px Inter, sans-serif'; c.fillText('MULTI', 118, 215); c.fillStyle = '#c8202f'; c.fillRect(200, 175, 46, 46);
+  }), roughness: .4 }));
+  etiq.rotation.y = Math.PI / 2; etiq.position.set(0.051, 0.12, 0); bout.add(etiq);
+  bout.position.set(0, 2.27, -0.15); g.add(bout);
+  // étage du milieu : poteau en bois + télévision
+  boite(0.06, 0.9, 0.38, mBois, -0.12, 1.5, -0.45, g);
+  boite(0.06, 0.05, 0.28, mat(0x222222), 0.02, 1.08, -0.45, g);
+  const ecranTex = texPhoto('photos/tex-ecran.jpg');
+  const tv = new THREE.Group();
+  boite(0.04, 0.5, 0.84, mat(0x0d0d0f, { roughness: .3 }), 0, 0, 0, tv);
+  const ecr = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 0.43), new THREE.MeshBasicMaterial({ map: ecranTex }));
+  ecr.rotation.y = Math.PI / 2; ecr.position.x = 0.021; tv.add(ecr);
+  const led = new THREE.Mesh(new THREE.CircleGeometry(0.008, 10), new THREE.MeshBasicMaterial({ color: 0x33ff88 })); led.rotation.y = Math.PI / 2; led.position.set(0.022, -0.235, -0.39); tv.add(led);
+  tv.position.set(-0.06, 1.5, -0.45); g.add(tv);
+  const lueur = new THREE.PointLight(0x9fb8ff, 0.6, 1.6, 0); lueur.position.set(0.5, 1.5, -0.45); g.add(lueur);
+  // étage du bas : cubes photo
+  cube('photos/tex-maison.jpg', 'Une maison d’architecte', 'Cartel illisible sur la photo : texte à recopier lors d’une prochaine visite.', -1.05, 0.25);
+  cube('photos/tex-chasse-neige.jpg', 'Un ancien chasse-neige', 'Cartel illisible sur la photo : texte à recopier lors d’une prochaine visite.', -0.25, 0.25);
+  cube(null, 'Votre objet ici', 'Ce cube attend une photo et l’histoire d’un objet de votre famille.', 0.95, 1.05);
+  g.position.set(SALLE.x0 + 0.4, 0, -5.0); scene.add(g); tagger(g, 'inventions');
+  collision(SALLE.x0, SALLE.x0 + 0.75, -6.8, -3.2);
+  spot(-9.6, 4.0, -5.0, SALLE.x0 + 0.4, 1.4, -5.0, 2.0, 0.6);
+}
+
 /* ---------- Coin café, traces de pattes, pastilles au sol ---------- */
 function construireSol() {
   const tapis = new THREE.Mesh(new THREE.CircleGeometry(2.1, 64), mat(0x24384a, { roughness: 1 }));
@@ -719,7 +786,7 @@ function boucle() {
 const btn = document.getElementById('entrer');
 (async () => {
   try { await Promise.race([document.fonts.load(`80px "Permanent Marker"`), new Promise(r => setTimeout(r, 2500))]); await Promise.race([document.fonts.load('800 40px Inter'), new Promise(r => setTimeout(r, 1000))]); } catch (e) {}
-  construireSacres(); construireAffiches(); construireCloisons(); construireEtageres(); construireSol();
+  construireSacres(); construireAffiches(); construireCloisons(); construireEtageres(); construireInventions(); construireSol();
   redim(); boucle();
   btn.disabled = false; btn.textContent = 'Entrer dans le musée';
   btn.onclick = () => { document.getElementById('accueil').style.display = 'none'; };
