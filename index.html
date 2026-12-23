@@ -313,7 +313,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:.85rem;colo
 </nav>
 
 <footer><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
-  <span><span data-i18n="foot">Valoriser le patrimoine africain.</span> · <span>Michezo signifie « jeux » en swahili.</span> · culturehistorique3@outlook.com · <a href="#confidentialite" data-i18n="privL">Confidentialité</a> · <a href="#annuaire" data-i18n="n3">Annuaire</a></span>
+  <span><span data-i18n="foot">Valoriser le patrimoine africain.</span> · culturehistorique3@outlook.com · <a href="#confidentialite" data-i18n="privL">Confidentialité</a> · <a href="#annuaire" data-i18n="n3">Annuaire</a></span>
   <span><a href="https://www.tiktok.com/@sikuzani_x" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/sikuzani_x/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/share/1ZX61QJEeb/" target="_blank" rel="noopener">Facebook</a> · <a href="https://x.com/Le_Patrimoine_A" target="_blank" rel="noopener">X</a></span>
 </div></footer>
 
@@ -326,7 +326,7 @@ heroEy:"Histoire · Héros · Culture · Langues",heroH:"Apprendre l'histoire du
 start:"Jouer à Michezo",explore:"Voir les cours",how:"Comment ça marche",s1h:"Choisis un thème",s1p:"Indépendance, héros, villes, culture, langues.",s2h:"Lis et réponds",s2p:"Un cours de 5 minutes, puis des questions avec l'explication de chaque réponse.",s3h:"Gagne des badges",s3p:"10 points par bonne réponse. Monte de rang, d'Apprenti à Gardien de la mémoire.",
 worlds:"Les espaces de Sikuzani",w1:"Leçons courtes tirées des récits Sikuzani.",w2:"Quiz par niveau avec explications.",w3:"Les noms congolais et leur sens.",w4:"Plus de 100 documents à lire.",go:"Explorer →",
 popQ:"Michezo à la une",allQ:"Tous les Michezo",popC:"Cours à découvrir",allC:"Tous les cours",
-coursH:"Cours",coursP:"Lis la leçon, puis réponds à 3 questions pour la valider.",quizH:"Michezo",quizP:"Choisis ton niveau. Chaque bonne réponse rapporte 10 points.",
+coursH:"Cours",coursP:"Lis la leçon, puis réponds à 3 questions pour la valider.",michM:"Michezo signifie « jeux » en swahili.",quizH:"Michezo",quizP:"Choisis ton niveau. Chaque bonne réponse rapporte 10 points.",
 lvl:"Niveau",min:"min",qs:"questions",doneT:"Terminé",read:"Lire",play:"Jouer",replay:"Rejouer",back:"← Retour",
 toQ:"Passer aux questions",q:"Question",of:"sur",right:"Bonne réponse",wrong:"Pas tout à fait",next:"Question suivante",finish:"Voir mon résultat",
 res:"Ton résultat",earned:"points gagnés",newB:"Nouveau badge",again:"Rejouer",more:"Autres Michezo",best:"Meilleur score",
@@ -340,7 +340,7 @@ heroEy:"History · Heroes · Culture · Languages",heroH:"Learn the history of C
 start:"Start a quiz",explore:"See the lessons",how:"How it works",s1h:"Pick a theme",s1p:"Independence, heroes, cities, culture, languages.",s2h:"Read and answer",s2p:"A 5-minute lesson, then questions with an explanation for each answer.",s3h:"Earn badges",s3p:"10 points per correct answer. Rise from Apprentice to Keeper of Memory.",
 worlds:"Sikuzani spaces",w1:"Short lessons from Sikuzani stories.",w2:"Levelled quizzes with explanations.",w3:"Congolese names and their meaning.",w4:"Over 100 documents to read.",go:"Explore →",
 popQ:"Featured quizzes",allQ:"All quizzes",popC:"Lessons to discover",allC:"All lessons",
-coursH:"Lessons",coursP:"Read the lesson, then answer 3 questions to complete it.",quizH:"Michezo",quizP:"Pick your level. Each correct answer earns 10 points.",
+coursH:"Lessons",coursP:"Read the lesson, then answer 3 questions to complete it.",michM:"Michezo means “games” in Swahili.",quizH:"Michezo",quizP:"Pick your level. Each correct answer earns 10 points.",
 lvl:"Level",min:"min",qs:"questions",doneT:"Done",read:"Read",play:"Play",replay:"Play again",back:"← Back",
 toQ:"Go to the questions",q:"Question",of:"of",right:"Correct",wrong:"Not quite",next:"Next question",finish:"See my result",
 res:"Your result",earned:"points earned",newB:"New badge",again:"Play again",more:"Other quizzes",best:"Best score",
@@ -1341,7 +1341,7 @@ V.accueil=()=>`<div class="view">
   <div class="prod"><span class="pill" style="justify-self:start">${t("soon")}</span><h3>Kit pour les écoles</h3><p>Fiches de cours et quiz à imprimer pour la classe.</p></div></div></section>
 </div>`;
 V.cours=()=>`<div class="view"><section><div class="sec-head"><div><h2>${t("coursH")}</h2><p class="lede">${t("coursP")}</p></div></div><div class="grid">${COURS.map(c=>card(c,"cours")).join("")}</div></section></div>`;
-V.quiz=()=>`<div class="view"><section><div class="sec-head"><div><h2>${t("quizH")}</h2><p class="lede">${t("quizP")}</p></div></div><div class="grid">${QUIZ.map(q=>card(q,"quiz")).join("")}</div></section></div>`;
+V.quiz=()=>`<div class="view"><section><div class="sec-head"><div><h2>${t("quizH")}</h2><p class="lede">${t("quizP")}</p></div></div><div class="grid">${QUIZ.map(q=>card(q,"quiz")).join("")}</div><p class="lede" style="margin:24px auto 0;text-align:center">${t("michM")}</p></section></div>`;
 V.annuaire=()=>`<div class="view"><section><div class="sec-head"><div><h2>${t("annH")}</h2><p class="lede">${t("annP")}</p></div></div>
  <div class="search" style="margin-bottom:20px"><label class="vh" for="nq">${t("searchPh")}</label><input id="nq" type="search" placeholder="${t("searchPh")}"></div><div class="chips" id="nlang"></div><p class="ncount" id="ncount"></p><div class="names" id="names"></div></section></div>`;
 V.classement=()=>`<div class="view"><section><div class="sec-head"><div><h2>${t("boardH")}</h2><p class="lede">${t("boardP")}</p></div>${ONLINE&&!P.code?`<button class="btn" id="joinb">${t("join")}</button>`:""}</div><div id="boardbox"><p class="lede">${t("wait")}</p></div></section></div>`;
